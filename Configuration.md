@@ -53,6 +53,7 @@ An example server block is shown below:
 	}
 ```
 
+
 ## The Privset Block ##
 
 The Privset block allows you to group multiple command permissions. The privsets can then be assigned to users rather than having to specify a list of command privileges in each users block. Privset blocks normally start with a name which is then used in the user block to assign the privileges to a user. Privset blocks have the following configurable options:
@@ -80,6 +81,38 @@ A more complex example where permissions are inherited is shown below:
         priv "cmd.shutdown";
     }
 ```
+
+## The User Block ##
+
+The user block allows you to assign privileges (set by Privset) to a given user or a channel. User blocks have the following configurable options:
+
+Option | Valid Values | Description
+------------ | ------------- | -------------
+mask | Full User Mask | This is mask of the user who will gain the privileges. Wildcards are accepted but not overly recommended. (Example Mask: Nick!User@Host) 
+net | Network Name | The name of the network that these privileges will apply to
+chanstatus | Channel Name | The name of a channel that will receive these privileges. (See notes below)
+privs | Privset Name | The name of the Privset that will be assigned to the user or channel
+
+**Note: Chanstatus can be a channel name and/or a channel name with a prefix. For example using 'o:#example' would mean all operators in the channel #example receive the privileges**
+
+An example of a basic user block where a user is granted privileges using the user mask is shown below:
+```
+user "TrustedUser" {
+    mask "Trusty!trustme@example.com";
+    privs "admin";
+}
+```
+
+A more complex example of a user block where all users that are op'd in #example receive privileges is shown below:
+```
+user "#example" {
+    net "Freenode";
+    chanstatus "o:#example";
+    privs "op";
+}
+```
+
+
 
 
 
