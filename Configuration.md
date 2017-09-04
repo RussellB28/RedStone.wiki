@@ -33,7 +33,8 @@ sasl_password | Any | This is the account password that you use to identify to I
 sasl_timeout | Numeric Value | This is how long RedStone will wait for a response from SASL before giving up **Note: RedStone must be compiled with SASL enabled for this to work**
 
 An example server block is shown below:
-```	server "AtomicEdge" {
+```	
+    server "AtomicEdge" {
 		host "irc.atomicedge.org";
 		port 6667;
 		nick "SomeBot";
@@ -64,14 +65,16 @@ inherit | Privset Name | Inherit the privileges assigned to Privset name into th
 **Note: 'ALL' is a valid privilege which enables whoever is assigned it to do anything, including shutdown your bot. Please consider who you assign this value to and whether you trust them!**
 
 An example of a basic Privset block where a user assigned the Privset 'op' can rehash and reload modules within RedStone is shown below:
-```    privset "op" {
+```    
+    privset "op" {
         priv "cmd.rehash";
         priv "cfunc.modules";
     }
 ```
 
 A more complex example where permissions are inherited is shown below:
-```    privset "admin" {
+```    
+    privset "admin" {
         inherit "op";
         priv "cmd.restart";
         priv "cmd.shutdown";
