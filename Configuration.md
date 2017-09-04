@@ -179,7 +179,9 @@ ratelimit_amount | Numeric Value | The number of commands the user can execute b
 bantype | 1 - 5 | This will change how the bot bans users (see table below)
 module | Module Name | This will load "Module Name" when RedStone starts. One 'module' tag must exist for each module you wish to load
 
+
 There are currently five ban types that can be used within RedStone. These are as follows:
+
 Option | Type of Ban
 ------------ | -------------
 1 | *!*@hostname
