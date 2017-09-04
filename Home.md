@@ -8,7 +8,7 @@ RedStone IRC Bot is an IRC channel bot that was created in December of 2009 unde
 
 # How to Install #
 
-Coming Soon
+Minimum Requirements and detailed instructions on how to install RedStone can be found on our [https://github.com/RussellB28/RedStone/wiki/How-to-Install](How to Install) page 
 
 # How to Upgrade #
 
