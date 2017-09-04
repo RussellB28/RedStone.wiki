@@ -161,5 +161,36 @@ database {
 ```
 
 
+## Other Options ##
+
+There are a number of other options that are configurable within RedStone. These have been outlined below:
+
+Option | Valid Values | Description
+------------ | ------------- | -------------
+loop | poll, select, epoll, ppoll, kqueue | This will change how loops work within RedStone for optimisation purposes
+locale | en_US | This currently has no effect (Planned for Future)
+logchan | network name/channel name | This will define a channel that the bot will log important debug/developer/error messages to
+expire_logs | Numeric Value | This will remove old logs after the number of days specified
+contact_home | 0 = No & 1 = Yes | This currently has no effect (Planned for Future)
+fantasy_pf | A Character | This will define the prefix used for commands on IRC (i.e '!')
+ratelimit | 0 = Off & 1 = On | This will enable or disable rate limiting of commands
+ratelimit_time | Seconds | The user will be able to use commands again in this many seconds after being rate limited
+ratelimit_amount | Numeric Value | The number of commands the user can execute before the rate limit applies
+bantype | 1 - 5 | This will change how the bot bans users (see table below)
+module | Module Name | This will load "Module Name" when RedStone starts. One 'module' tag must exist for each module you wish to load
+
+There are currently five ban types that can be used within RedStone. These are as follows:
+Option | Type of Ban
+------------ | -------------
+1 | *!*@hostname
+2 | nick!*@*
+3 | *!ident@*
+4 | nick!*ident@hostname
+5 | *!*@*.hostname
+
+
+
+
+
 
 
