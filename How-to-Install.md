@@ -63,7 +63,7 @@ Once you have entered these modules, the script will check to ensure that all th
 
     cpan -i [module name (i.e XML::Simple)]
 
-When you have installed all the required modules, re-run the install script and ensure that all the modules have now been found. If all has been successful, RedStone is now ready to be configured. Instructions on how to configure RedStone can be found ((Eventually Here))
+When you have installed all the required modules, re-run the install script and ensure that all the modules have now been found. If all has been successful, RedStone is now ready to be configured. Instructions on how to configure RedStone can be found on our [Configuration Page](https://github.com/RussellB28/RedStone/wiki/Configuration)
 
 Once you have finished configuring RedStone, it can be started using the following command:
 
