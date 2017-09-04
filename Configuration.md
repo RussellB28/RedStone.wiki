@@ -82,6 +82,7 @@ A more complex example where permissions are inherited is shown below:
     }
 ```
 
+
 ## The User Block ##
 
 The user block allows you to assign privileges (set by Privset) to a given user or a channel. User blocks have the following configurable options:
@@ -112,6 +113,21 @@ user "#example" {
 }
 ```
 
+## The Alias Block ##
+
+The Alias block allows commands to be aliased under other names. For example 'doafunction" is a long name for a command, this can be aliased to 'daf' using the alias block. Alias blocks have the following configurable options:
+
+Option | Valid Values | Description
+------------ | ------------- | -------------
+alias | command & alias | This is the name of the command followed by the alias you wish to use
+
+Alias blocks are relatively easily and simple to use. An example can be found below: 
+```
+aliases {
+    alias "RELOAD REHASH";
+    alias "SHUTDOWN DIE";
+}
+```
 
 
 
