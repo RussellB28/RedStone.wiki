@@ -119,17 +119,46 @@ The Alias block allows commands to be aliased under other names. For example 'do
 
 Option | Valid Values | Description
 ------------ | ------------- | -------------
-alias | command & alias | This is the name of the command followed by the alias you wish to use
+alias | command name & alias | This is the name of the command followed by the alias you wish to use
 
 Alias blocks are relatively easily and simple to use. An example can be found below: 
 ```
 aliases {
     alias "RELOAD REHASH";
-    alias "SHUTDOWN DIE";
+    alias "DIE SHUTDOWN";
 }
 ```
 
+## The Database Block ##
 
+The database block is used to setup a back end database for which modules can use to store data. RedStone currently supports the use of SQLLite, MySQL and PostGreSQL. Only one database type can be used. The Database block has the following configurable options:
+
+Option | Valid Values | Description
+------------ | ------------- | -------------
+format | sqllite, mysql, pgsql | This is the database format that we will use, SQLLite, MySQL or PostGreSQL
+filename | Filename | **SQLLite Only** This is the filename that will be used to store the data
+name | Database Name | **MySQL/PostGreSQL Only** This is the name of the database that will be used to store the tables of data
+host | IPv4/IPv6 address or Hostname | **MySQL/PostGreSQL Only** This is the IPv4/IPv6 address or hostname that will be used to connect to the MySQL or PostGreSQL server
+username | Any | **MySQL/PostGreSQL Only** This is the username that will be used when authenticating to the MySQL or PostGreSQL server
+password | Any | **MySQL/PostGreSQL Only** This is the password that will be used when authenticating to the MySQL or PostGreSQL server
+
+Database blocks should not be too hard to configure. An example of an SQLLite database block can be found below:
+```
+database {
+    format "sqlite";
+}
+```
+
+Alternatively MySQL or PostGreSQL can be used. An example of an MySQL database block can be found below:
+```
+database {
+    format "mysql";
+    name "mydatabase";
+    host "localhost";
+    username "myusername";
+    password "pa55w0rd";
+}
+```
 
 
 
