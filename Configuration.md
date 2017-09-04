@@ -49,7 +49,8 @@ An example server block is shown below:
 		ssl 0;
 		verify_ssl 0;
 		idstr "NS IDENTIFY foobar123";
-	}```
+	}
+```
 
 ## The Privset Block ##
 
@@ -66,14 +67,16 @@ An example of a basic Privset block where a user assigned the Privset 'op' can r
 ```    privset "op" {
         priv "cmd.rehash";
         priv "cfunc.modules";
-    }```
+    }
+```
 
 A more complex example where permissions are inherited is shown below:
 ```    privset "admin" {
         inherit "op";
         priv "cmd.restart";
         priv "cmd.shutdown";
-    }```
+    }
+```
 
 
 
