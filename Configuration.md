@@ -1,0 +1,34 @@
+# Configuring RedStone #
+
+RedStone's features can be fully configured by a config file. An example is provided in the `etc` directory. It is recommended you copy the example and create your own config. You can do this as follows:
+
+    cd RedStone/etc && cp example.conf redstone.conf
+
+Using a text editor of your choice, edit the file to your requirements.
+
+
+## The Server Block ##
+
+The server block is used to configure the networks and servers that RedStone will connected to. It is possible to have multiple server blocks in order to connect to multiple IRC networks. Server blocks always have a name which RedStone uses to identify the network. Server blocks also have the following configurable options:
+
+Option | Valid Values | Description
+------------ | ------------- | -------------
+host | IPv4/IPv6 address or hostname | This is the address of the IRC server that RedStone will connect to. IPv4 and IPv6 addresses as well as host names are supported here (i.e 93.184.216.34 , 2606:2800:220:1:248:1893:25c8:1946 , irc.example.com)
+port | 0-65535 | This is the IRC port that RedStone will connect to. (i.e 6667) **Note: You do not need to prefix SSL ports with a '+'**
+nick | Any | This is the nickname that RedStone will use when it connects to the network
+ident | Any |This is the ident that RedStone will use when it connects to the network
+realname | Any | This is the real name that RedStone will use when it connects to the network
+bind | IPv4/IPv6 address | This is the IPv4 or IPv6 bind host that RedStone will use to connect. (if unsure, use 0.0.0.0)
+pass | Any | This is the password that is used to connect to password protected servers (not used on most networks)
+modes | Characters +, A-Z, a-z | These are the usermodes that RedStone will set on themselves when they connect (i.e +iwx)
+ajoin | Valid channel names | This is a list of channels that will be joined on connect. You can have multiple ajoin lines within a server block or alternatively a comma seperated list of channels on one ajoin line (i.e #example,#elpmaxe)
+autorejoin | 0 = No & 1 = Yes | This value determines whether RedStone will automatically rejoin a channel when kicked from it.
+timeout | Numeric Value | This value determines how long RedStone will try and connect to a server before giving up
+ipv6 | 0 = No & 1 = Yes | This value determines if IPv6 is to be used to connect to the server
+ssl | 0 = No & 1 = Yes | This values determines if SSL is to be used to connect to the server
+verify_ssl | 0 = No & 1 = Yes | This value determines if the SSL certificate will be verified while connecting to the server. ** Note: Most networks seem to be using self-signed certificates at present so setting this to '1' may cause issues for some networks**
+idstr | Any | This value is the string that RedStone needs to send to identify to IRC Services on a given network. For example if you use '/ns identify password' then the string here needs to be 'ns id password'
+sasl_username | Any | This is the account name that you use to identify to IRC Services ** Note: RedStone must be compiled with SASL enabled for this to work **
+sasl_password | Any | This is the account password that you use to identify to IRC Services ** Note: RedStone must be compiled with SASL enabled for this to work **
+sasl_timeout | Numeric Value | This is how long RedStone will wait for a response from SASL before giving up ** Note: RedStone must be compiled with SASL enabled for this to work **
+
